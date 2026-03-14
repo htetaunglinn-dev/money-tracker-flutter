@@ -7,6 +7,7 @@ import 'features/auth/presentation/auth_notifier.dart';
 import 'features/auth/presentation/sign_in_screen.dart';
 import 'features/auth/presentation/sign_up_screen.dart';
 import 'features/dashboard/presentation/dashboard_screen.dart';
+import 'features/transactions/presentation/transactions_screen.dart';
 import 'shared/widgets/main_scaffold.dart';
 
 part 'app.g.dart';
@@ -52,7 +53,7 @@ GoRouter router(Ref ref) {
           ),
           GoRoute(
             path: '/dashboard/transactions',
-            builder: (context, state) => const _PlaceholderScreen(title: 'Transactions'),
+            builder: (context, state) => const TransactionsScreen(),
           ),
           GoRoute(
             path: '/dashboard/budget',
