@@ -9,6 +9,8 @@ import 'features/auth/presentation/sign_up_screen.dart';
 import 'features/dashboard/presentation/dashboard_screen.dart';
 import 'features/budget/presentation/budget_screen.dart';
 import 'features/reports/presentation/reports_screen.dart';
+import 'features/settings/presentation/settings_notifier.dart';
+import 'features/settings/presentation/settings_screen.dart';
 import 'features/transactions/presentation/transactions_screen.dart';
 import 'shared/widgets/main_scaffold.dart';
 
@@ -67,7 +69,7 @@ GoRouter router(Ref ref) {
           ),
           GoRoute(
             path: '/dashboard/settings',
-            builder: (context, state) => const _PlaceholderScreen(title: 'Settings'),
+            builder: (context, state) => const SettingsScreen(),
           ),
           GoRoute(
             path: '/dashboard/wallets',
@@ -89,13 +91,14 @@ class MoneyTrackerApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(routerProvider);
+    final themeMode = ref.watch(appThemeModeProvider);
 
     return MaterialApp.router(
       title: 'MoneyTracker',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
-      themeMode: ThemeMode.dark, // Settings notifier will override in Sprint 7
+      themeMode: themeMode,
       routerConfig: router,
     );
   }
