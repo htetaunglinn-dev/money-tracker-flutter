@@ -7,6 +7,8 @@ import 'features/auth/presentation/auth_notifier.dart';
 import 'features/auth/presentation/sign_in_screen.dart';
 import 'features/auth/presentation/sign_up_screen.dart';
 import 'features/dashboard/presentation/dashboard_screen.dart';
+import 'features/budget/presentation/budget_screen.dart';
+import 'features/reports/presentation/reports_screen.dart';
 import 'features/transactions/presentation/transactions_screen.dart';
 import 'shared/widgets/main_scaffold.dart';
 
@@ -57,11 +59,11 @@ GoRouter router(Ref ref) {
           ),
           GoRoute(
             path: '/dashboard/budget',
-            builder: (context, state) => const _PlaceholderScreen(title: 'Budget'),
+            builder: (context, state) => const BudgetScreen(),
           ),
           GoRoute(
             path: '/dashboard/reports',
-            builder: (context, state) => const _PlaceholderScreen(title: 'Reports'),
+            builder: (context, state) => const ReportsScreen(),
           ),
           GoRoute(
             path: '/dashboard/settings',

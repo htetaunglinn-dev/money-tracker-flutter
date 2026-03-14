@@ -12,4 +12,5 @@ class ApiEndpoints {
   static const String transactions = '/api/transactions';
   static const String categories = '/api/categories';
   static const String analytics = '/api/analytics';
+  static const String budgets = '/api/budgets';
 }

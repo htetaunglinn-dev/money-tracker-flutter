@@ -82,5 +82,20 @@ final transactionRepositoryProvider = Provider<TransactionRepository>.internal(
 );
 
 typedef TransactionRepositoryRef = ProviderRef<TransactionRepository>;
+String _$budgetRepositoryHash() => r'9a7a1265a29a34c7d09e5a13fb4f8bd266503810';
+
+/// See also [budgetRepository].
+@ProviderFor(budgetRepository)
+final budgetRepositoryProvider = Provider<BudgetRepository>.internal(
+  budgetRepository,
+  name: r'budgetRepositoryProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$budgetRepositoryHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+typedef BudgetRepositoryRef = ProviderRef<BudgetRepository>;
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member

@@ -3,6 +3,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../core/network/api_client.dart';
 import '../../features/auth/data/auth_repository.dart';
+import '../../features/budget/data/budget_repository.dart';
 import '../../features/dashboard/data/dashboard_repository.dart';
 import '../../features/transactions/data/transaction_repository.dart';
 
@@ -50,4 +51,13 @@ DashboardRepository dashboardRepository(Ref ref) {
 @Riverpod(keepAlive: true)
 TransactionRepository transactionRepository(Ref ref) {
   return TransactionRepository(ref.read(apiClientProvider));
+}
+
+// ---------------------------------------------------------------------------
+// BudgetRepository
+// ---------------------------------------------------------------------------
+
+@Riverpod(keepAlive: true)
+BudgetRepository budgetRepository(Ref ref) {
+  return BudgetRepository(ref.read(apiClientProvider));
 }
