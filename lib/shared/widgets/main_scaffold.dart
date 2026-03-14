@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
+import '../../features/dashboard/presentation/dashboard_notifier.dart';
+import '../../features/transactions/presentation/quick_add_sheet.dart';
 
 class MainScaffold extends StatelessWidget {
   const MainScaffold({
@@ -47,20 +50,21 @@ class MainScaffold extends StatelessWidget {
       location == '/dashboard' || location.startsWith('/dashboard/transactions');
 }
 
-class _Fab extends StatelessWidget {
+class _Fab extends ConsumerWidget {
   const _Fab({required this.location});
   final String location;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return FloatingActionButton(
       backgroundColor: AppColors.moneyGreen,
       foregroundColor: Colors.black,
-      onPressed: () {
-        // QuickAddModal will be wired in Sprint 3
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Quick-add coming in Sprint 3')),
-        );
+      onPressed: () async {
+        final saved = await showQuickAddSheet(context);
+        if (saved) {
+          // Refresh the dashboard analytics so the new transaction is reflected.
+          ref.invalidate(dashboardAnalyticsProvider);
+        }
       },
       child: const Icon(Icons.add),
     );

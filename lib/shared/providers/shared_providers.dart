@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../core/network/api_client.dart';
 import '../../features/auth/data/auth_repository.dart';
 import '../../features/dashboard/data/dashboard_repository.dart';
+import '../../features/transactions/data/transaction_repository.dart';
 
 part 'shared_providers.g.dart';
 
@@ -40,4 +41,13 @@ AuthRepository authRepository(Ref ref) {
 @Riverpod(keepAlive: true)
 DashboardRepository dashboardRepository(Ref ref) {
   return DashboardRepository(ref.read(apiClientProvider));
+}
+
+// ---------------------------------------------------------------------------
+// TransactionRepository
+// ---------------------------------------------------------------------------
+
+@Riverpod(keepAlive: true)
+TransactionRepository transactionRepository(Ref ref) {
+  return TransactionRepository(ref.read(apiClientProvider));
 }

@@ -66,5 +66,21 @@ final dashboardRepositoryProvider = Provider<DashboardRepository>.internal(
 );
 
 typedef DashboardRepositoryRef = ProviderRef<DashboardRepository>;
+String _$transactionRepositoryHash() =>
+    r'554e59426ad89a36eccf7c53b62b41f52358bd17';
+
+/// See also [transactionRepository].
+@ProviderFor(transactionRepository)
+final transactionRepositoryProvider = Provider<TransactionRepository>.internal(
+  transactionRepository,
+  name: r'transactionRepositoryProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$transactionRepositoryHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+typedef TransactionRepositoryRef = ProviderRef<TransactionRepository>;
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member
