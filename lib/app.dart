@@ -12,6 +12,7 @@ import 'features/reports/presentation/reports_screen.dart';
 import 'features/settings/presentation/settings_notifier.dart';
 import 'features/settings/presentation/settings_screen.dart';
 import 'features/transactions/presentation/transactions_screen.dart';
+import 'features/wallets/presentation/wallets_screen.dart';
 import 'shared/widgets/main_scaffold.dart';
 
 part 'app.g.dart';
@@ -73,7 +74,7 @@ GoRouter router(Ref ref) {
           ),
           GoRoute(
             path: '/dashboard/wallets',
-            builder: (context, state) => const _PlaceholderScreen(title: 'Wallets'),
+            builder: (context, state) => const WalletsScreen(),
           ),
         ],
       ),
@@ -104,24 +105,3 @@ class MoneyTrackerApp extends ConsumerWidget {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Placeholder — replaced per sprint
-// ---------------------------------------------------------------------------
-
-class _PlaceholderScreen extends StatelessWidget {
-  const _PlaceholderScreen({required this.title});
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(title)),
-      body: Center(
-        child: Text(
-          '$title — coming soon',
-          style: Theme.of(context).textTheme.titleMedium,
-        ),
-      ),
-    );
-  }
-}

@@ -5,6 +5,7 @@ import '../../core/network/api_client.dart';
 import '../../features/auth/data/auth_repository.dart';
 import '../../features/budget/data/budget_repository.dart';
 import '../../features/dashboard/data/dashboard_repository.dart';
+import '../../features/wallets/data/wallet_repository.dart';
 import '../../features/transactions/data/transaction_repository.dart';
 
 part 'shared_providers.g.dart';
@@ -60,4 +61,13 @@ TransactionRepository transactionRepository(Ref ref) {
 @Riverpod(keepAlive: true)
 BudgetRepository budgetRepository(Ref ref) {
   return BudgetRepository(ref.read(apiClientProvider));
+}
+
+// ---------------------------------------------------------------------------
+// WalletRepository
+// ---------------------------------------------------------------------------
+
+@Riverpod(keepAlive: true)
+WalletRepository walletRepository(Ref ref) {
+  return WalletRepository(ref.read(apiClientProvider));
 }
